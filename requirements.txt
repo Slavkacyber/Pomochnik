@@ -1,0 +1,14 @@
+aiogram
+aiohttp
+Pillow
+qrcode[pil]
+faker
+python-dotenv
+psutil
+phonenumbers
+whois
+openpyxl
+PyPDF2
+rarfile
+py7zr
+requests

@@ -7,7 +7,7 @@ import aiohttp
 from datetime import datetime, timedelta
 from aiogram import types, Router, F
 from aiogram.fsm.context import FSMContext
-from aiogram.utils.keyboard import ReplyKeyboardMarkup, KeyboardButton
+from aiogram.utils.keyboard import ReplyKeyboardMarkup, KeyboardButton, InlineKeyboardMarkup, InlineKeyboardButton
 from aiogram.types import LabeledPrice, PreCheckoutQuery, SuccessfulPayment
 from translate import get_translation
 from db import get_subscription, set_subscription
@@ -317,39 +317,80 @@ async def manual_check(message: types.Message, state: FSMContext):
         return
 
     await message.answer(get_translation("no_active_invoice", user_id=user_id), reply_markup=back_to_main_kb(user_id))
-# ========== ЮMONEY ==========
-# Замени на свои ключи после оформления самозанятости
-YOOMONEY_WALLET = "41001XXXXXXXXXXX"  # номер кошелька
-YOOMONEY_SECRET = "твой_секретный_ключ"  # секретный ключ для API
+# ========== ЮKASSA ==========
+YOOKASSA_SHOP_ID = "1376424"
+YOOKASSA_SECRET_KEY = "live_xkCxGFiIY0dHljHm6tsScwGMKsimnBircUpzAq7nHN8"
+YOOKASSA_API_URL = "https://api.yookassa.ru/v3/payments"
 
-async def create_yoomoney_invoice(amount: int, order_id: str) -> str | None:
-    """Создаёт ссылку на оплату через ЮMoney"""
-    url = "https://yoomoney.ru/quickpay/confirm"
-    params = {
-        "receiver": YOOMONEY_WALLET,
-        "quickpay-form": "shop",
-        "targets": f"Подписка на бота ({order_id})",
-        "paymentType": "SB",
-        "sum": amount,
-        "label": order_id,
-        "successURL": "https://t.me/Vsemogysh_bot",
+async def create_yookassa_payment(amount: int, order_id: str, return_url: str = "https://t.me/Tool_Angel_bot") -> str | None:
+    """Создаёт платёж через ЮKassa и возвращает ссылку на оплату"""
+    headers = {
+        "Content-Type": "application/json",
+        "Idempotence-Key": order_id
     }
-    query_string = "&".join(f"{k}={v}" for k, v in params.items())
-    return f"{url}?{query_string}"
+    auth = (YOOKASSA_SHOP_ID, YOOKASSA_SECRET_KEY)
+    body = {
+        "amount": {
+            "value": f"{amount}.00",
+            "currency": "RUB"
+        },
+        "confirmation": {
+            "type": "redirect",
+            "return_url": return_url
+        },
+        "capture": True,
+        "description": f"Подписка на бота Tool Angel Bot (30 дней)"
+    }
+    try:
+        async with aiohttp.ClientSession() as session:
+            async with session.post(YOOKASSA_API_URL, headers=headers, auth=aiohttp.BasicAuth(*auth), json=body) as resp:
+                data = await resp.json()
+                logger.info(f"YooKassa response: {resp.status} {data}")
+                if resp.status in [200, 201]:
+                    return data.get("confirmation", {}).get("confirmation_url")
+                else:
+                    logger.error(f"YooKassa error: {data}")
+                    return None
+    except Exception as e:
+        logger.error(f"YooKassa network error: {e}")
+        return None
+
+async def check_yookassa_payment(payment_id: str) -> bool:
+    """Проверяет статус платежа ЮKassa"""
+    url = f"{YOOKASSA_API_URL}/{payment_id}"
+    auth = (YOOKASSA_SHOP_ID, YOOKASSA_SECRET_KEY)
+    try:
+        async with aiohttp.ClientSession() as session:
+            async with session.get(url, auth=aiohttp.BasicAuth(*auth)) as resp:
+                data = await resp.json()
+                if resp.status == 200:
+                    return data.get("status") == "succeeded"
+    except Exception as e:
+        logger.error(f"YooKassa check error: {e}")
+    return False
 
 @pay_router.message(lambda msg: msg.text == get_translation("payment_yoomoney", msg.from_user.id))
-async def pay_with_yoomoney(message: types.Message, state: FSMContext):
+async def pay_with_yookassa(message: types.Message, state: FSMContext):
     user_id = message.from_user.id
     order_id = f"sub_{user_id}_{int(asyncio.get_event_loop().time())}"
 
     await message.answer(get_translation("creating_invoice", user_id=user_id))
-    url = await create_yoomoney_invoice(amount=99, order_id=order_id)
+    url = await create_yookassa_payment(amount=99, order_id=order_id)
 
     if url:
-        await state.update_data(yoomoney_order_id=order_id, payment_system="yoomoney")
+        await state.update_data(yookassa_payment_id=order_id, payment_system="yookassa")
+        kb = InlineKeyboardMarkup(
+            inline_keyboard=[
+                [InlineKeyboardButton(text="💳 Оплатить 99₽", url=url)]
+            ]
+        )
         await message.answer(
-            get_translation("yoomoney_invoice", user_id=user_id).format(url=url),
+            get_translation("yoomoney_invoice", user_id=user_id),
             parse_mode="HTML",
+            reply_markup=kb
+        )
+        await message.answer(
+            get_translation("check_payment_hint", user_id=user_id),
             reply_markup=check_payment_kb(user_id)
         )
     else:
@@ -357,21 +398,3 @@ async def pay_with_yoomoney(message: types.Message, state: FSMContext):
             get_translation("error_general", user_id=user_id),
             reply_markup=payment_choice_kb(user_id)
         )
-
-@pay_router.message(lambda msg: msg.text == get_translation("i_paid_yoomoney", msg.from_user.id))
-async def yoomoney_paid_notify(message: types.Message):
-    user_id = message.from_user.id
-
-    await message.answer(
-        get_translation("payment_pending_manual", user_id=user_id),
-        reply_markup=back_to_main_kb(user_id)
-    )
-
-    await message.bot.send_message(
-        7806109749,
-        f"🔔 <b>Новый платёж ЮMoney!</b>\n"
-        f"👤 Пользователь: <code>{user_id}</code>\n"
-        f"💳 Сумма: 99₽\n\n"
-        f"Проверь историю кошелька и активируй подписку через админ-панель.",
-        parse_mode="HTML"
-    )

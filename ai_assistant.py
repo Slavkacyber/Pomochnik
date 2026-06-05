@@ -16,7 +16,7 @@ ai_router = Router()
 # --- Настройки OpenRouter (Gemini 2.0 Flash) ---
 API_KEY = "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"
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
-MODEL_NAME = "google/gemini-2.0-flash-001"
+MODEL_NAME = "deepseek/deepseek-chat"  # DeepSeek (тоже бесплатно)
 
 YOUR_SITE_URL = "https://t.me/your_bot"
 YOUR_APP_NAME = "NeiroHamBot"

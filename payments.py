@@ -217,7 +217,7 @@ async def pay_with_crystal(message: types.Message, state: FSMContext):
         await message.answer(get_translation("error_general", user_id=user_id), reply_markup=payment_choice_kb(user_id))
         return
     await message.answer(get_translation("creating_invoice", user_id=user_id))
-    result = await crystal.create_invoice(amount=150, lifetime=10)
+    result = await crystal.create_invoice(amount=99, lifetime=10)
     if result:
         url, invoice_id = result
         await state.update_data(invoice_id=invoice_id, payment_system="crystal")
@@ -236,7 +236,7 @@ async def pay_with_stars(message: types.Message, state: FSMContext):
         return
     payload = f"sub_{message.from_user.id}_{int(asyncio.get_event_loop().time())}"
     await state.update_data(stars_payload=payload, payment_system="stars")
-    success = await stars.create_invoice(message, amount=150, payload=payload)
+    success = await stars.create_invoice(message, amount=99, payload=payload)
     if not success:
         await message.answer(get_translation("error_general", user_id=user_id), reply_markup=payment_choice_kb(user_id))
 
@@ -247,7 +247,7 @@ async def pay_with_lava(message: types.Message, state: FSMContext):
     order_id = f"sub_{user_id}_{int(asyncio.get_event_loop().time())}"
     
     await message.answer(get_translation("creating_invoice", user_id=user_id))
-    url = await create_lava_invoice(amount=150, order_id=order_id)
+    url = await create_lava_invoice(amount=99, order_id=order_id)
     
     if url:
         await state.update_data(lava_order_id=order_id, payment_system="lava")
@@ -343,7 +343,7 @@ async def pay_with_yoomoney(message: types.Message, state: FSMContext):
     order_id = f"sub_{user_id}_{int(asyncio.get_event_loop().time())}"
 
     await message.answer(get_translation("creating_invoice", user_id=user_id))
-    url = await create_yoomoney_invoice(amount=150, order_id=order_id)
+    url = await create_yoomoney_invoice(amount=99, order_id=order_id)
 
     if url:
         await state.update_data(yoomoney_order_id=order_id, payment_system="yoomoney")
@@ -371,7 +371,7 @@ async def yoomoney_paid_notify(message: types.Message):
         7806109749,
         f"🔔 <b>Новый платёж ЮMoney!</b>\n"
         f"👤 Пользователь: <code>{user_id}</code>\n"
-        f"💳 Сумма: 150₽\n\n"
+        f"💳 Сумма: 99₽\n\n"
         f"Проверь историю кошелька и активируй подписку через админ-панель.",
         parse_mode="HTML"
     )

@@ -412,5 +412,10 @@
     "trial_granted": "🎉 Ti è stato concesso un periodo di prova di 15 giorni!",
     "subscription_active_until": "📅 Abbonamento attivo fino al",
     "subscription_expired": "❌ Il tuo abbonamento è scaduto.",
-    "renew_subscription": "💎 Rinnova abbonamento per"
+    "renew_subscription": "💎 Rinnova abbonamento per",
+    "weather_check": "🔍 Controlla meteo",
+    "weather_auto": "🔔 Avviso automatico",
+    "weather_menu": "🌤 Meteo\nScegli azione:",
+    "weather_auto_city_prompt": "Inserisci città per avviso meteo giornaliero:",
+    "weather_auto_off": "🔕 Disattiva avviso"
 }

@@ -412,5 +412,10 @@
     "trial_granted": "🎉 You have been granted a 15-day trial period!",
     "subscription_active_until": "📅 Subscription active until",
     "subscription_expired": "❌ Your subscription has expired.",
-    "renew_subscription": "💎 Renew subscription for"
+    "renew_subscription": "💎 Renew subscription for",
+    "weather_check": "🔍 Check Weather",
+    "weather_auto": "🔔 Auto Alert",
+    "weather_menu": "🌤 Weather\nChoose action:",
+    "weather_auto_city_prompt": "Enter city for daily weather alert:",
+    "weather_auto_off": "🔕 Disable Alert"
 }

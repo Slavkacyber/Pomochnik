@@ -412,5 +412,10 @@
     "trial_granted": "🎉 Sie haben einen 15-tägigen Testzeitraum erhalten!",
     "subscription_active_until": "📅 Abonnement aktiv bis",
     "subscription_expired": "❌ Ihr Abonnement ist abgelaufen.",
-    "renew_subscription": "💎 Abonnement verlängern für"
+    "renew_subscription": "💎 Abonnement verlängern für",
+    "weather_check": "🔍 Wetter prüfen",
+    "weather_auto": "🔔 Automatische Benachrichtigung",
+    "weather_menu": "🌤 Wetter\nAktion wählen:",
+    "weather_auto_city_prompt": "Stadt für tägliche Wetterbenachrichtigung eingeben:",
+    "weather_auto_off": "🔕 Benachrichtigung deaktivieren"
 }

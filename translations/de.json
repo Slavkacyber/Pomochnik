@@ -417,5 +417,7 @@
     "weather_auto": "🔔 Automatische Benachrichtigung",
     "weather_menu": "🌤 Wetter\nAktion wählen:",
     "weather_auto_city_prompt": "Stadt für tägliche Wetterbenachrichtigung eingeben:",
-    "weather_auto_off": "🔕 Benachrichtigung deaktivieren"
+    "weather_auto_off": "🔕 Benachrichtigung deaktivieren",
+    "yoomoney_invoice": "💳 Zahlung via ЮKassa\n\nBetrag: 99₽ (30 Tage)\n\nDrücken Sie die Taste unten, um zu bezahlen.",
+    "check_payment_hint": "Nach der Zahlung drücken Sie «🔄 Zahlung prüfen»."
 }

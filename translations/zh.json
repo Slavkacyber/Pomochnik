@@ -417,5 +417,7 @@
     "weather_auto": "🔔 自动通知",
     "weather_menu": "🌤 天气\n选择操作：",
     "weather_auto_city_prompt": "输入城市以获取每日天气通知：",
-    "weather_auto_off": "🔕 关闭通知"
+    "weather_auto_off": "🔕 关闭通知",
+    "yoomoney_invoice": "💳 通过ЮKassa付款\n\n金额：99₽ (30天)\n\n点击下方按钮付款。",
+    "check_payment_hint": "付款后请按 «🔄 检查付款»。"
 }

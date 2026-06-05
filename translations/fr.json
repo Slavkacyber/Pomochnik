@@ -417,5 +417,7 @@
     "weather_auto": "🔔 Alerte automatique",
     "weather_menu": "🌤 Météo\nChoisissez une action:",
     "weather_auto_city_prompt": "Entrez la ville pour l'alerte météo quotidienne:",
-    "weather_auto_off": "🔕 Désactiver l'alerte"
+    "weather_auto_off": "🔕 Désactiver l'alerte",
+    "yoomoney_invoice": "💳 Paiement via ЮKassa\n\nMontant: 99₽ (30 jours)\n\nAppuyez sur le bouton ci-dessous pour payer.",
+    "check_payment_hint": "Après le paiement, appuyez sur «🔄 Vérifier le paiement»."
 }

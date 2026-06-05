@@ -412,5 +412,10 @@
     "trial_granted": "🎉 Вам предоставлен пробный период на 15 дней!",
     "subscription_active_until": "📅 Подписка активна до",
     "subscription_expired": "❌ Ваша подписка истекла.",
-    "renew_subscription": "💎 Продлите подписку за"
+    "renew_subscription": "💎 Продлите подписку за",
+    "weather_check": "🔍 Узнать погоду",
+    "weather_auto": "🔔 Авто-оповещение",
+    "weather_menu": "🌤 Погода\nВыберите действие:",
+    "weather_auto_city_prompt": "Введите город для ежедневного оповещения о погоде:",
+    "weather_auto_off": "🔕 Выключить оповещение"
 }

@@ -412,5 +412,10 @@
     "trial_granted": "🎉 ¡Se le ha concedido un período de prueba de 15 días!",
     "subscription_active_until": "📅 Suscripción activa hasta",
     "subscription_expired": "❌ Su suscripción ha caducado.",
-    "renew_subscription": "💎 Renovar suscripción por"
+    "renew_subscription": "💎 Renovar suscripción por",
+    "weather_check": "🔍 Consultar clima",
+    "weather_auto": "🔔 Alerta automática",
+    "weather_menu": "🌤 Clima\nElige acción:",
+    "weather_auto_city_prompt": "Ingrese ciudad para alerta meteorológica diaria:",
+    "weather_auto_off": "🔕 Desactivar alerta"
 }

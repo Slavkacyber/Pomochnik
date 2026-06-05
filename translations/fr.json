@@ -412,5 +412,10 @@
     "trial_granted": "🎉 Vous avez obtenu une période d'essai de 15 jours !",
     "subscription_active_until": "📅 Abonnement actif jusqu'au",
     "subscription_expired": "❌ Votre abonnement a expiré.",
-    "renew_subscription": "💎 Renouveler l'abonnement pour"
+    "renew_subscription": "💎 Renouveler l'abonnement pour",
+    "weather_check": "🔍 Vérifier la météo",
+    "weather_auto": "🔔 Alerte automatique",
+    "weather_menu": "🌤 Météo\nChoisissez une action:",
+    "weather_auto_city_prompt": "Entrez la ville pour l'alerte météo quotidienne:",
+    "weather_auto_off": "🔕 Désactiver l'alerte"
 }

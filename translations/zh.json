@@ -412,5 +412,10 @@
     "trial_granted": "🎉 您已获得15天试用期！",
     "subscription_active_until": "📅 订阅有效期至",
     "subscription_expired": "❌ 您的订阅已过期。",
-    "renew_subscription": "💎 续订订阅，价格"
+    "renew_subscription": "💎 续订订阅，价格",
+    "weather_check": "🔍 查看天气",
+    "weather_auto": "🔔 自动通知",
+    "weather_menu": "🌤 天气\n选择操作：",
+    "weather_auto_city_prompt": "输入城市以获取每日天气通知：",
+    "weather_auto_off": "🔕 关闭通知"
 }

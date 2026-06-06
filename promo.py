@@ -16,10 +16,10 @@ class PromoStates(StatesGroup):
     entering_code = State()
 
 BUILTIN_PROMOS = {
-    "TEST": 7,
-    "WELCOME": 14,
-    "PREMIUM": 30,
-    "ULTRA": 90,
+    "TEST": 2,
+    "WELCOME": 1,
+    "PREMIUM": 3,
+    "ULTRA": 5,
 }
 
 def back_kb(user_id: int):
